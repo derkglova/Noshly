@@ -4,19 +4,25 @@ import Topbar from "../components/Topbar.jsx";
 
 const STEPS = ["Reading your photo", "Matching Malaysian food", "Checking ingredients & allergens"];
 
-// Fake progress: steps tick over, then onDone moves to Results.
-export default function Scanning({ onCancel, onDone }) {
+// Steps tick over while we wait. The last step stays active until the
+// result arrives (finished), then everything ticks done and onDone moves to Results.
+export default function Scanning({ photo, finished, onCancel, onDone }) {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
     const timers = [
-      setTimeout(() => setStep(1), 600),
-      setTimeout(() => setStep(2), 1600),
-      setTimeout(() => setStep(STEPS.length), 2200),
-      setTimeout(onDone, 2550),
+      setTimeout(() => setStep((s) => Math.max(s, 1)), 600),
+      setTimeout(() => setStep((s) => Math.max(s, 2)), 1600),
     ];
     return () => timers.forEach(clearTimeout);
-  }, [onDone]);
+  }, []);
+
+  useEffect(() => {
+    if (!finished) return;
+    setStep(STEPS.length);
+    const timer = setTimeout(onDone, 350);
+    return () => clearTimeout(timer);
+  }, [finished, onDone]);
 
   return (
     <section className="screen">
@@ -25,7 +31,7 @@ export default function Scanning({ onCancel, onDone }) {
       </Topbar>
 
       <div className="viewfinder">
-        <Thumb kind="lapis" />
+        {photo ? <img src={photo} alt="Your food photo" /> : <Thumb kind="lapis" />}
         <span className="corner corner--tl" /><span className="corner corner--tr" />
         <span className="corner corner--bl" /><span className="corner corner--br" />
         <span className="sweep" />

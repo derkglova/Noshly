@@ -6,7 +6,13 @@ const SAMPLES = [
   { kind: "nasi", label: "Nasi lemak" },
 ];
 
-export default function Scanner({ onScan }) {
+export default function Scanner({ error, onPhoto, onSample }) {
+  function pick(e) {
+    const file = e.target.files[0];
+    e.target.value = ""; // lets you pick the same photo again
+    if (file) onPhoto(file);
+  }
+
   return (
     <section className="screen screen--scanner">
       <div className="hero">
@@ -29,24 +35,28 @@ export default function Scanner({ onScan }) {
       </div>
 
       <div className="actions">
-        <button type="button" className="btn btn--primary" onClick={onScan}>
+        <label className="btn btn--primary">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
           Take a photo
-        </button>
-        <button type="button" className="btn btn--outline" onClick={onScan}>
+          <input type="file" accept="image/*" capture="environment" className="visually-hidden" onChange={pick} />
+        </label>
+        <label className="btn btn--outline">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="9" cy="10" r="2" /><path d="M21 16l-5-5-9 9" /></svg>
           Choose from gallery
-        </button>
+          <input type="file" accept="image/*" className="visually-hidden" onChange={pick} />
+        </label>
 
         <div className="samples" role="group" aria-label="Try a sample">
           {SAMPLES.map((s) => (
-            <button key={s.kind} type="button" className="sample" onClick={onScan}>
+            <button key={s.kind} type="button" className="sample" onClick={onSample}>
               <Thumb kind={s.kind} small />
               {s.label}
             </button>
           ))}
         </div>
       </div>
+
+      <p className="toast" role="status" hidden={!error}>{error}</p>
     </section>
   );
 }

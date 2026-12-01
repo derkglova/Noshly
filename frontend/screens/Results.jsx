@@ -1,30 +1,14 @@
 import Thumb from "../components/Thumb.jsx";
 import Topbar from "../components/Topbar.jsx";
 
-// Placeholder until the backend returns real results in this shape.
-const RESULT = {
-  name: "Kuih Lapis",
-  description: "Layered steamed cake, a sweet Malaysian kuih",
-  ingredients: ["Rice flour", "Tapioca flour", "Coconut milk (santan)", "Sugar", "Pandan", "Food colouring"],
-  notes: [
-    { type: "ok", title: "Usually vegetarian", detail: "No meat or egg in the classic recipe" },
-    { type: "warn", title: "Contains coconut", detail: "Skip it if you react to coconut" },
-    { type: "info", title: "Often gluten-free", detail: "Made with rice and tapioca flour, but stalls may vary" },
-  ],
-  vendorQuestion: {
-    malay: "Kuih ni ada guna telur atau kacang tak?",
-    english: "Does this kuih have any egg or nuts?",
-  },
-};
-
 const NOTE_ICONS = {
   ok: <path d="M5 12l5 5 9-10" />,
   warn: <path d="M12 7v6M12 17h.01" />,
   info: <><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></>,
 };
 
-export default function Results({ onBack }) {
-  const r = RESULT;
+export default function Results({ result: r, photo, onBack }) {
+  const sure = r.confidence !== "low";
   return (
     <section className="screen">
       <Topbar title="Here's what I found" buttonLabel="Back to scanner" onButton={onBack}>
@@ -32,9 +16,9 @@ export default function Results({ onBack }) {
       </Topbar>
 
       <div className="food">
-        <div className="food__media"><Thumb kind="lapis" /></div>
+        <div className="food__media">{photo ? <img src={photo} alt={r.name} /> : <Thumb kind="lapis" />}</div>
         <div className="food__text">
-          <span className="pill">Likely match</span>
+          <span className={`pill${sure ? "" : " pill--unsure"}`}>{sure ? "Likely match" : "Not too sure"}</span>
           <h1>{r.name}</h1>
           <p>{r.description}</p>
         </div>
@@ -43,17 +27,17 @@ export default function Results({ onBack }) {
       <section className="block">
         <h2 className="label">Likely ingredients</h2>
         <div className="chips">
-          {r.ingredients.map((item) => <span key={item} className="chip">{item}</span>)}
+          {r.ingredients.map((item, i) => <span key={i} className="chip">{item}</span>)}
         </div>
       </section>
 
       <section className="block">
         <h2 className="label">Dietary &amp; allergen notes</h2>
         <div className="notes">
-          {r.notes.map((n) => (
-            <div key={n.title} className={`note note--${n.type}`}>
+          {r.notes.map((n, i) => (
+            <div key={i} className={`note note--${n.type}`}>
               <div className="note__icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{NOTE_ICONS[n.type]}</svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{NOTE_ICONS[n.type] || NOTE_ICONS.info}</svg>
               </div>
               <div>
                 <div className="note__title">{n.title}</div>
