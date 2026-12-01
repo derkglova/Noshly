@@ -1,15 +1,8 @@
-// Daun the mascot. Each SVG carries its own animation (and respects reduce-motion).
-import foodRules from "../mascot/daun-08-upside-down-menu.svg";
-import allergies from "../mascot/daun-09-achoo.svg";
-import spice from "../mascot/daun-10-too-spicy.svg";
-import hungry from "../mascot/daun-02-hungry.svg";
-import scanning from "../mascot/daun-03-scanning-magnifier.svg";
-import bite from "../mascot/daun-05-took-a-bite.svg";
-import teary from "../mascot/daun-06-cant-tell-teary.svg";
-import notes from "../mascot/daun-07-taking-notes.svg";
-
-const MOODS = { foodRules, allergies, spice, hungry, scanning, bite, teary, notes };
+// Daun the mascot. Poses live in mascots.js; animations are the dv- classes in styles.css (respect reduce-motion).
+// mood: hi | scan | found | hmm | hungry | notes | menu | achoo | spicy
+import { MASCOTS } from "./mascots.js";
 
 export default function Mascot({ mood, size, className }) {
-  return <img className={className} src={MOODS[mood]} width={size} height={size} alt="" draggable="false" />;
+  const svg = MASCOTS[mood].replace(/width="\d+" height="\d+"/, `width="${size}" height="${size}"`);
+  return <span className={className} style={{ display: "block", width: size, height: size }} dangerouslySetInnerHTML={{ __html: svg }} />;
 }

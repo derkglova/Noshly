@@ -8,9 +8,10 @@ export class ScanError extends Error {
 }
 
 // photo: File or Blob. needs: plain text like "Halal only; allergic to Peanuts".
-export async function scanPhoto(photo, needs, signal) {
+// crop: optional { x, y, w, h } in image pixels; only that part is sent to ILMU.
+export async function scanPhoto(photo, needs, signal, crop) {
   const body = new FormData();
-  body.append("photo", await shrink(photo), "photo.jpg");
+  body.append("photo", await shrink(photo, crop), "photo.jpg");
   body.append("needs", needs);
 
   let res;
@@ -27,15 +28,16 @@ export async function scanPhoto(photo, needs, signal) {
   return data;
 }
 
-// Phone photos are often 5+ MB. Resize to max 1280px JPEG: faster upload, same result.
-async function shrink(file, maxSide = 1280) {
+// Phone photos are often 5+ MB. Crop (if given) and resize to max 1280px JPEG: faster upload, same result.
+async function shrink(file, crop, maxSide = 1280) {
   try {
     const img = await createImageBitmap(file);
-    const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+    const { x = 0, y = 0, w = img.width, h = img.height } = crop || {};
+    const scale = Math.min(1, maxSide / Math.max(w, h));
     const canvas = document.createElement("canvas");
-    canvas.width = Math.round(img.width * scale);
-    canvas.height = Math.round(img.height * scale);
-    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    canvas.width = Math.round(w * scale);
+    canvas.height = Math.round(h * scale);
+    canvas.getContext("2d").drawImage(img, x, y, w, h, 0, 0, canvas.width, canvas.height);
     return await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
   } catch {
     return file; // browser can't decode it here; let the server decide

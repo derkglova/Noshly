@@ -45,7 +45,7 @@ export default function CantDetect({ photo, notFood, message, onRetake, onPhoto 
         </div>
       </div>
 
-      <Mascot mood="teary" size={200} className="cant-mascot" />
+      <Mascot mood="hmm" size={200} className="cant-mascot" />
     </section>
   );
 }

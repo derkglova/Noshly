@@ -28,10 +28,11 @@ export const GearIcon = () => (
 );
 
 // Yellow warning triangle: "Before you eat" warnings and the badge on allergen ingredients.
-export const WarnIcon = ({ size = 34 }) => (
+export const WarnIcon = ({ size = 36 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M12 3l9.5 17h-19z" fill="#FACC15" stroke="#111111" strokeWidth="1.8" strokeLinejoin="round" />
-    <path d="M12 9.5v4.5M12 17h.01" stroke="#111111" strokeWidth="2.2" strokeLinecap="round" />
+    <path d="M10.3 3.6a2 2 0 0 1 3.4 0l8.4 14.6a2 2 0 0 1-1.7 3H3.6a2 2 0 0 1-1.7-3z" fill="#FACC15" stroke="#111111" strokeLinejoin="round" strokeWidth="1.6" />
+    <path d="M12 9v5" stroke="#111111" strokeLinecap="round" strokeWidth="2.6" />
+    <circle cx="12" cy="17.4" r="1.5" fill="#111111" />
   </svg>
 );
 export const ShieldIcon = ({ stroke }) => <Svg width={2.4} stroke={stroke}><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></Svg>;

@@ -6,9 +6,9 @@ import { Chip, SpiceOption, Tile } from "../components/Options.jsx";
 import { ALLERGENS, DIETS, SPICE, toggle } from "../needs.js";
 
 const QUESTIONS = [
-  { mood: "foodRules", title: <>Any food rules<br />you follow?</>, sub: "Pick all that apply." },
-  { mood: "allergies", title: "Any allergies?", sub: "I'll flag them on every scan." },
-  { mood: "spice", title: <>How do you<br />feel about spicy?</>, sub: "Lots of Malaysian food comes with sambal." },
+  { mood: "menu", title: <>Any food rules<br />you follow?</>, sub: "Pick all that apply." },
+  { mood: "achoo", title: "Any allergies?", sub: "I'll flag them on every scan." },
+  { mood: "spicy", title: <>How do you<br />feel about spicy?</>, sub: "Lots of Malaysian food comes with sambal." },
 ];
 
 export default function Setup({ initial, onDone }) {
