@@ -1,59 +1,72 @@
 import { useEffect, useRef, useState } from "react";
+import Setup from "./screens/Setup.jsx";
 import Scanner from "./screens/Scanner.jsx";
 import Scanning from "./screens/Scanning.jsx";
 import Results from "./screens/Results.jsx";
+import CantDetect from "./screens/CantDetect.jsx";
+import FoodNeeds from "./screens/FoodNeeds.jsx";
 import { scanPhoto } from "./api.js";
-import { SAMPLE_RESULT } from "./sampleResult.js";
+import { EMPTY_NEEDS, describeNeeds, loadNeeds, saveNeeds } from "./needs.js";
+
+const saved = loadNeeds();
 
 export default function App() {
-  const [screen, setScreen] = useState("scanner");
-  const [photo, setPhoto] = useState(null);   // preview URL of the user's photo; null for samples
+  const [needs, setNeeds] = useState(saved || EMPTY_NEEDS);
+  const [screen, setScreen] = useState(saved ? "scanner" : "setup");
+  const [photo, setPhoto] = useState(null);     // preview URL of the photo being scanned
   const [result, setResult] = useState(null);
-  const [error, setError] = useState("");
-  const current = useRef(null);                // AbortController of the scan in progress
+  const [failure, setFailure] = useState(null); // { notFood, message }
+  const current = useRef(null);                 // AbortController of the scan in progress
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [screen]);
 
-  async function startScan(getResult, photoUrl) {
+  async function scan(file) {
     current.current?.abort();
     const controller = new AbortController();
     current.current = controller;
 
     setPhoto((old) => {
       if (old) URL.revokeObjectURL(old);
-      return photoUrl;
+      return URL.createObjectURL(file);
     });
     setResult(null);
-    setError("");
     setScreen("scanning");
 
     try {
-      const r = await getResult(controller.signal);
+      const r = await scanPhoto(file, describeNeeds(needs), controller.signal);
       if (!controller.signal.aborted) setResult(r);
     } catch (e) {
       if (controller.signal.aborted) return;
-      setError(e.message);
-      setScreen("scanner");
+      setFailure({ notFood: e.status === 422, message: e.message });
+      setScreen("cantDetect");
     }
   }
-
-  const scanFile = (file) => startScan((signal) => scanPhoto(file, signal), URL.createObjectURL(file));
-  const scanSample = () => startScan(() => new Promise((r) => setTimeout(() => r(SAMPLE_RESULT), 2200)), null);
 
   function toScanner() {
     current.current?.abort();
     setScreen("scanner");
   }
 
+  function updateNeeds(n) {
+    setNeeds(n);
+    saveNeeds(n);
+    setScreen("scanner");
+  }
+
   return (
     <main className="app">
-      {screen === "scanner" && <Scanner error={error} onPhoto={scanFile} onSample={scanSample} />}
+      {screen === "setup" && <Setup initial={needs} onDone={updateNeeds} />}
+      {screen === "scanner" && <Scanner onPhoto={scan} onSettings={() => setScreen("needs")} />}
       {screen === "scanning" && (
         <Scanning photo={photo} finished={result !== null} onCancel={toScanner} onDone={() => setScreen("results")} />
       )}
-      {screen === "results" && <Results result={result} photo={photo} onBack={toScanner} />}
+      {screen === "results" && <Results result={result} photo={photo} needs={needs} onBack={toScanner} />}
+      {screen === "cantDetect" && (
+        <CantDetect photo={photo} notFood={failure.notFood} message={failure.message} onRetake={toScanner} onPhoto={scan} />
+      )}
+      {screen === "needs" && <FoodNeeds initial={needs} onSave={updateNeeds} onBack={toScanner} />}
     </main>
   );
 }

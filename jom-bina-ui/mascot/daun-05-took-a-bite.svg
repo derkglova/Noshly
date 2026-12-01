@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 200 200" role="img" aria-label="Daun: Already took a bite of the food">
+<style>
+@keyframes wobble{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-4px)}}
+@keyframes tilt{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(-6deg)}}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1,1)}40%{transform:translateY(-12px) scale(0.95,1.05)}70%{transform:translateY(0) scale(1.06,0.94)}}
+@keyframes slump{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,0.94)}}
+@keyframes wave{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-24deg)}}
+@keyframes zoom{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.wobble{animation:wobble 1.8s ease-in-out infinite}
+.tilt{animation:tilt 2s ease-in-out infinite}
+.hop{animation:hop 1s ease-in-out infinite}
+.slump{animation:slump 1.6s ease-in-out infinite}
+.wave{animation:wave 0.8s ease-in-out infinite;transform-box:view-box;transform-origin:146px 114px}
+.zoom{animation:zoom 1.4s ease-in-out infinite;transform-box:view-box;transform-origin:128px 106px}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes drool{0%{transform:translateY(0) scaleY(0.6);opacity:0}30%{opacity:1}100%{transform:translateY(10px) scaleY(1.2);opacity:0}}
+@keyframes scribble{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,2px)}50%{transform:translate(2px,-1px)}75%{transform:translate(-2px,-2px)}}
+@keyframes look{0%,40%{transform:translateX(-5px)}50%,90%{transform:translateX(5px)}100%{transform:translateX(-5px)}}
+@keyframes sneeze{0%,55%{transform:rotate(-7deg) scale(1,1.04)}65%{transform:rotate(9deg) scale(1.03,0.96)}80%,100%{transform:rotate(0deg) scale(1,1)}}
+@keyframes puff{0%,58%{opacity:0;transform:scale(0.6)}66%{opacity:1;transform:scale(1.05)}90%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1)}}
+@keyframes leafblow{0%,58%{transform:rotate(0deg)}66%,85%{transform:rotate(-40deg)}100%{transform:rotate(0deg)}}
+@keyframes shakefast{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+@keyframes flame{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.12) scaleY(0.92)}}
+@keyframes steam{0%{transform:translateY(4px);opacity:0}40%{opacity:1}100%{transform:translateY(-10px);opacity:0}}
+@keyframes fan{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-28deg)}}
+.sway{animation:sway 2s ease-in-out infinite;transform-origin:50% 95%}
+.bob{animation:bob 2.2s ease-in-out infinite}
+.drool{animation:drool 1.6s ease-in infinite;transform-box:fill-box;transform-origin:50% 0%}
+.scribble{animation:scribble 0.35s linear infinite}
+.look{animation:look 2.4s ease-in-out infinite}
+.sneeze{animation:sneeze 2.4s ease-in-out infinite;transform-origin:50% 95%}
+.puff{animation:puff 2.4s ease-out infinite;transform-box:view-box;transform-origin:130px 120px}
+.leafblow{animation:leafblow 2.4s ease-in-out infinite;transform-box:view-box;transform-origin:104px 50px}
+.shakefast{animation:shakefast 0.18s linear infinite}
+.flame{animation:flame 0.3s ease-in-out infinite;transform-box:view-box;transform-origin:110px 126px}
+.steam{animation:steam 1.2s ease-out infinite}
+.fan{animation:fan 0.4s ease-in-out infinite;transform-box:view-box;transform-origin:150px 116px}
+@keyframes proud{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes trophy{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-6px) rotate(-6deg)}}
+@keyframes chew{0%,100%{transform:scale(1)}50%{transform:scale(1.15,0.9)}}
+@keyframes munch{0%,100%{transform:scaleX(1)}50%{transform:scaleX(0.8)}}
+.proud{animation:proud 1.6s ease-in-out infinite}
+.trophy{animation:trophy 1.2s ease-in-out infinite;transform-box:view-box;transform-origin:46px 110px}
+.chew{animation:chew 0.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.munch{animation:munch 0.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+<g class="proud" style="transform-box:view-box;transform-origin:100px 190px"><path d="M100 48 C94 28 110 18 124 24 C116 32 110 40 104 50 Z" fill="#15803D"></path><ellipse cx="150" cy="146" rx="10" ry="14" fill="#16A34A" transform="rotate(20 150 146)"></ellipse><ellipse cx="100" cy="188" rx="56" ry="6" fill="#111111" opacity="0.08"></ellipse>
+<path d="M40 128 C40 76 66 46 100 46 C134 46 160 76 160 128 C160 160 134 174 100 174 C66 174 40 160 40 128 Z" fill="#22C55E"></path>
+<path d="M56 98 C60 78 72 64 88 58" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.4"></path>
+
+<ellipse cx="76" cy="178" rx="17" ry="9" fill="#FFFFFF" stroke="#D4D4D4" stroke-width="2.5"></ellipse>
+<ellipse cx="124" cy="178" rx="17" ry="9" fill="#FFFFFF" stroke="#D4D4D4" stroke-width="2.5"></ellipse><circle cx="158" cy="156" r="12" fill="#FFFFFF" stroke="#D4D4D4" stroke-width="2.5"></circle><ellipse cx="72" cy="104" rx="5.5" ry="7" fill="#111111"></ellipse><circle cx="73.5" cy="101.5" r="1.6" fill="#FFFFFF"></circle><path d="M118 106 q8 -9 16 0" stroke="#111111" stroke-width="4.5" stroke-linecap="round" fill="none"></path><g class="chew"><ellipse cx="58" cy="122" rx="14" ry="11" fill="#F9A8D4"></ellipse><ellipse cx="142" cy="122" rx="14" ry="11" fill="#F9A8D4"></ellipse></g><path class="munch" d="M90 122 q5 5 10 0 q5 5 10 0" stroke="#111111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><circle cx="86" cy="130" r="2.2" fill="#D6A85C"></circle><circle cx="114" cy="132" r="1.8" fill="#16A34A"></circle><circle cx="108" cy="138" r="2" fill="#DB2777"></circle><g class="trophy"><ellipse cx="40" cy="92" rx="10" ry="14" fill="#16A34A" transform="rotate(-30 40 92)"></ellipse><defs><clipPath id="daunBite"><path d="M18 30 H34 A6 6 0 0 0 42 38 A6 6 0 0 0 46 46 V76 H18 Z"></path></clipPath></defs><g clip-path="url(#daunBite)" transform="rotate(-10 32 53)"><rect x="18" y="30" width="28" height="7" fill="#16A34A"></rect><rect x="18" y="37" width="28" height="7" fill="#FEF3C7"></rect><rect x="18" y="44" width="28" height="7" fill="#DB2777"></rect><rect x="18" y="51" width="28" height="7" fill="#FEF3C7"></rect><rect x="18" y="58" width="28" height="7" fill="#16A34A"></rect><rect x="18" y="65" width="28" height="11" fill="#FEF3C7"></rect></g><circle cx="36" cy="82" r="11" fill="#FFFFFF" stroke="#D4D4D4" stroke-width="2.5"></circle><path d="M14 18 Q14 24 20 24 Q14 24 14 30 Q14 24 8 24 Q14 24 14 18 Z" fill="#15803D"></path><path d="M58 15 Q58 20 63 20 Q58 20 58 25 Q58 20 53 20 Q58 20 58 15 Z" fill="#15803D"></path></g></g>
+</svg>

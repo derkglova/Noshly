@@ -1,19 +1,28 @@
 // Talks to the FastAPI backend. Vite forwards /api/* to localhost:8000 (see vite.config.js).
 
-export async function scanPhoto(file, signal) {
+export class ScanError extends Error {
+  constructor(message, status = 0) {
+    super(message);
+    this.status = status; // 422 = not food
+  }
+}
+
+// photo: File or Blob. needs: plain text like "Halal only; allergic to Peanuts".
+export async function scanPhoto(photo, needs, signal) {
   const body = new FormData();
-  body.append("photo", await shrink(file), "photo.jpg");
+  body.append("photo", await shrink(photo), "photo.jpg");
+  body.append("needs", needs);
 
   let res;
   try {
     res = await fetch("/api/scan", { method: "POST", body, signal });
   } catch (e) {
     if (e.name === "AbortError") throw e;
-    throw new Error("Can't reach the server. Is the backend running?");
+    throw new ScanError("Can't reach the server. Check your connection and try again.");
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(typeof data.detail === "string" ? data.detail : "Something went wrong. Try again.");
+    throw new ScanError(typeof data.detail === "string" ? data.detail : "Something went wrong. Try again.", res.status);
   }
   return data;
 }

@@ -1,66 +1,63 @@
+// Your photo stays on screen while placeholder blocks load underneath.
+// Identify pulses first, then Allergens, until the result arrives (finished) → onDone.
 import { useEffect, useState } from "react";
-import Thumb from "../components/Thumb.jsx";
-import Topbar from "../components/Topbar.jsx";
+import Mascot from "../components/Mascot.jsx";
+import { CloseIcon } from "../components/Icons.jsx";
 
-const STEPS = ["Reading your photo", "Matching Malaysian food", "Checking ingredients & allergens"];
+const STEPS = ["Photo", "Identify", "Allergens"];
 
-// Steps tick over while we wait. The last step stays active until the
-// result arrives (finished), then everything ticks done and onDone moves to Results.
 export default function Scanning({ photo, finished, onCancel, onDone }) {
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(1); // index of the step in progress; Photo is already done
 
   useEffect(() => {
-    const timers = [
-      setTimeout(() => setStep((s) => Math.max(s, 1)), 600),
-      setTimeout(() => setStep((s) => Math.max(s, 2)), 1600),
-    ];
-    return () => timers.forEach(clearTimeout);
+    const timer = setTimeout(() => setStep((s) => Math.max(s, 2)), 1600);
+    return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
     if (!finished) return;
     setStep(STEPS.length);
-    const timer = setTimeout(onDone, 350);
+    const timer = setTimeout(onDone, 400);
     return () => clearTimeout(timer);
   }, [finished, onDone]);
 
   return (
-    <section className="screen">
-      <Topbar title="Checking your snack" buttonLabel="Cancel scan" onButton={onCancel}>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-      </Topbar>
+    <section className="screen screen--camera">
+      <img className="camera-media" src={photo} alt="Your food photo" />
+      <div className="scan-area"><div className="band" /></div>
+      <div className="corners corners--scanning"><i /><i /><i /><i /></div>
 
-      <div className="viewfinder">
-        {photo ? <img src={photo} alt="Your food photo" /> : <Thumb kind="lapis" />}
-        <span className="corner corner--tl" /><span className="corner corner--tr" />
-        <span className="corner corner--bl" /><span className="corner corner--br" />
-        <span className="sweep" />
+      <div className="camera-top">
+        <button type="button" className="round-btn glass" aria-label="Cancel scan" onClick={onCancel}><CloseIcon /></button>
+        <div className="glass-pill glass"><span className="dot pulse" />Scanning</div>
+        <div className="spacer-44" />
       </div>
 
-      <div className="thinking">
-        <svg className="mascot mascot--tilt" width="64" height="64" viewBox="0 0 150 150" aria-hidden="true">
-          <path d="M75 22 C70 8 82 2 92 6 C86 12 82 18 78 24 Z" fill="#15803D" />
-          <path d="M20 96 C20 52 44 26 75 26 C106 26 130 52 130 96 C130 122 108 134 75 134 C42 134 20 122 20 96 Z" fill="#22C55E" />
-          <ellipse cx="62" cy="84" rx="6" ry="8" fill="#111111" />
-          <ellipse cx="96" cy="84" rx="6" ry="8" fill="#111111" />
-          <ellipse cx="48" cy="100" rx="8" ry="5" fill="#86EFAC" />
-          <ellipse cx="108" cy="100" rx="8" ry="5" fill="#86EFAC" />
-          <circle cx="80" cy="106" r="5" fill="#111111" />
-        </svg>
-        <div>
-          <div className="thinking__title">Hmm, let me look…</div>
-          <div className="thinking__sub">Usually takes a few seconds</div>
+      <div className="sheet sheet--scanning">
+        <div className="scan-status">
+          <Mascot mood="scanning" size={76} />
+          <div>
+            <div className="scan-status__title">Looking at the layers…</div>
+            <div className="scan-status__sub">Just a few seconds</div>
+          </div>
+        </div>
+
+        <div className="scan-steps">
+          {STEPS.map((label, i) => (
+            <div key={label} className={`scan-step${i < step ? " is-done" : i === step ? " is-active" : ""}`}>
+              <div className="scan-step__bar" />
+              <div className="scan-step__label">{label}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="skeleton shimmer">
+          <div style={{ width: "58%", height: 26 }} />
+          <div style={{ width: "38%", height: 14 }} />
+          <div className="skeleton__card" />
+          <div className="skeleton__chips"><div style={{ width: 80 }} /><div style={{ width: 100 }} /><div style={{ width: 64 }} /></div>
         </div>
       </div>
-
-      <ul className="steps">
-        {STEPS.map((label, i) => (
-          <li key={label} className={`step${i < step ? " is-done" : i === step ? " is-active" : ""}`}>
-            <span className="step__dot" />
-            {label}
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }
