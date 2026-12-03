@@ -4,8 +4,10 @@ load_dotenv()  # before importing ilmu, which reads ILMU_API_KEY
 
 import logging
 import time
+from pathlib import Path
 
 from fastapi import BackgroundTasks, FastAPI, Form, HTTPException, UploadFile
+from fastapi.staticfiles import StaticFiles
 from openai import OpenAIError
 
 from ilmu import NotFoodError, ScanResult, analyze_food, warm_up
@@ -63,3 +65,10 @@ async def scan(photo: UploadFile, needs: str = Form("", max_length=300)):
     except ValueError as e:  # bad JSON or ValidationError (a ValueError subclass)
         log.error("ILMU reply didn't match ScanResult: %s", e)
         raise HTTPException(502, "Couldn't read the scan result. Try again.")
+
+
+# In production the built React app (npm run build) is served from here, so one server does both.
+# Mounted last so the /api routes above win.
+DIST = Path(__file__).parent.parent / "frontend" / "dist"
+if DIST.is_dir():
+    app.mount("/", StaticFiles(directory=DIST, html=True), name="frontend")

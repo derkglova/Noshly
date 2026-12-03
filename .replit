@@ -1,0 +1,13 @@
+modules = ["python-3.12", "nodejs-22"]
+
+# The "Run" button in the editor: build the React app, then start FastAPI, which serves it.
+run = "cd frontend && npm install && npm run build && cd ../backend && pip install -r requirements.txt && uvicorn main:app --host 0.0.0.0 --port 8000"
+
+[deployment]
+deploymentTarget = "autoscale"
+build = ["sh", "-c", "cd frontend && npm ci && npm run build && pip install -r ../backend/requirements.txt"]
+run = ["sh", "-c", "cd backend && uvicorn main:app --host 0.0.0.0 --port 8000"]
+
+[[ports]]
+localPort = 8000
+externalPort = 80
