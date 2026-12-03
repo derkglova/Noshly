@@ -16,7 +16,7 @@ export const CheckIcon = ({ size = 14, width = 3, stroke }) => <Svg size={size} 
 export const FlashIcon = () => <Svg size={18} width={2.2}><path d="M13 2L4 14h7l-1 8 9-12h-7z" /></Svg>;
 export const GalleryIcon = () => <Svg size={22}><rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="9" cy="10" r="2" /><path d="M21 16l-5-5-9 9" /></Svg>;
 export const CameraIcon = ({ size = 20 }) => <Svg size={size} width={2.2}><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></Svg>;
-export const SpeakerIcon = () => <Svg size={18} width={2.4}><path d="M11 5L6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /></Svg>;
+export const SpeakerIcon = () => <Svg size={18} width={2.4}><path d="M11 5L6 9H3v6h3l5 4z" /><path className="wave1" d="M15.5 8.5a5 5 0 0 1 0 7" /><path className="wave2" d="M18.5 5.5a9 9 0 0 1 0 13" /></Svg>;
 export const ChilliIcon = ({ size = 20, stroke }) => <Svg size={size} stroke={stroke}><path d="M14 3c0 2 1 3 3 3" /><path d="M17 6c2 4-1 13-11 14 4-3 6-7 6-11 0-2 2-4 5-3z" /></Svg>;
 export const NoChilliIcon = () => <Svg><circle cx="12" cy="12" r="9" /><path d="M5.6 5.6l12.8 12.8" /></Svg>;
 
