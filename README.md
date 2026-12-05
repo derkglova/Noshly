@@ -62,5 +62,5 @@ Hosted on Replit. The build runs `npm ci` + `npm run build` in `frontend/`, then
 
 - **ILMU vision model**: identifies the dish, ingredients and allergens
 - **ILMUcode**: tests, README, repo cleanup
-- **Claude Code**: core app build (UI, backend, deploy config), because [YOUR REASON]
+- **Claude Code**: core app build (UI, backend, deploy config). I'm a backend dev and new to frontend. The UI was designed in Claude Design, which hands off directly into Claude Code, so I used Claude Code to build the React UI from those designs.
 - **Demo video**: explainroo, ElevenLabs (voice), Pixabay music ("Chill Deep House" by Kulakovka)
