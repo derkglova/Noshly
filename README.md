@@ -1,8 +1,18 @@
-# Jom Bina · Snack Scanner
+<div align="center">
 
-**Try it (on your phone):** https://noshly-8xj4.onrender.com
+<h1>Noshly</h1>
 
-Snap a Malaysian dish or kuih and get its name, allergens, halal notes and a question to ask the vendor, powered by ILMU vision.
+<p><b>Snap a Malaysian dish. Know what's in it.</b></p>
+
+<p>Name, allergens, halal notes and a question to ask the vendor in Malay, powered by ILMU vision.<br>Made for international students in Malaysia · Jom Bina hackathon</p>
+
+<a href="https://noshly-8xj4.onrender.com"><img src="docs/noshly-demo.gif" width="800" alt="Noshly demo"></a>
+
+<p><b><a href="https://noshly-8xj4.onrender.com">Try it on your phone →</a></b></p>
+
+</div>
+
+<!-- full video goes here -->
 
 - `frontend/`: React (Vite) app
 - `backend/`: FastAPI server that calls ILMU
@@ -54,5 +64,5 @@ Hosted on Render (free tier, Docker). Render builds the root Dockerfile: Node bu
 
 - **ILMU vision model**: identifies the dish, ingredients and allergens
 - **ILMUcode**: tests, README, Dockerfile for the Render deploy, repo cleanup
-- **Claude Code**: core app build (UI, backend, deploy config). I'm a backend dev and new to frontend. The UI was designed in Claude Design, which hands off directly into Claude Code, so I used Claude Code to build the React UI from those designs.
+- **Claude Code**: core app build (UI, backend). I'm a backend dev and new to frontend. The UI was designed in Claude Design, which hands off directly into Claude Code, so I used Claude Code to build the React UI from those designs.
 - **Demo video**: explainroo, ElevenLabs (voice), Pixabay music ("Chill Deep House" by Kulakovka)
