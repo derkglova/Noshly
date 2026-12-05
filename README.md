@@ -93,5 +93,5 @@ Hosted on Render (free tier, Docker). Render builds the root Dockerfile: Node bu
 
 - **ILMU vision model**: identifies the dish, ingredients and allergens
 - **ILMUcode**: tests, README, Dockerfile for the Render deploy, repo cleanup
-- **Claude Code**: core app build (UI, backend). I'm a backend dev and new to frontend. The UI was designed in Claude Design, which hands off directly into Claude Code, so I used Claude Code to build the React UI from those designs.
+- **Claude Code**: core app build (UI, backend). Our team specialises more in backend and is newer to frontend. The UI was designed in Claude Design, which hands off directly into Claude Code, so we used Claude Code to build the React UI from those designs.
 - **Demo video**: explainroo, ElevenLabs (voice), Pixabay music ("Chill Deep House" by Kulakovka)
