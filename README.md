@@ -4,7 +4,6 @@ Snap a Malaysian dish or kuih and get its name, allergens, halal notes and a que
 
 - `frontend/`: React (Vite) app
 - `backend/`: FastAPI server that calls ILMU
-- `jom-bina-ui/`: design reference
 
 ## First-time setup
 
@@ -45,3 +44,23 @@ The camera only works over `https://`, so use VS Code port forwarding:
 3. Open the **Forwarded Address** on the phone and tap **Continue** on the tunnel warning.
 
 Only forward 5173. The laptop has to stay awake with both servers running.
+
+## Run tests
+
+```bash
+pip install -r backend/requirements-dev.txt
+cd backend && pytest
+```
+
+The tests use FastAPI's TestClient and monkeypatch the ILMU call, so no API key is needed.
+
+## Deploy
+
+Hosted on Replit. The build runs `npm ci` + `npm run build` in `frontend/`, then `uvicorn main:app` in `backend/`, and FastAPI serves `frontend/dist`. Set `ILMU_API_KEY` in Replit Secrets.
+
+## Tools used
+
+- **ILMU vision model**: identifies the dish, ingredients and allergens
+- **ILMUcode**: tests, README, repo cleanup
+- **Claude Code**: core app build (UI, backend, deploy config), because [YOUR REASON]
+- **Demo video**: explainroo, ElevenLabs (voice), Pixabay music ("Chill Deep House" by Kulakovka)
