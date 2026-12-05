@@ -16,7 +16,32 @@
 
 https://github.com/user-attachments/assets/8245f853-ea2c-417a-8632-18e0bb9a808b
 
+## Why ILMU
 
+Noshly's hardest job is local knowledge: telling Char Kuey Teow from Hokkien Mee,
+knowing that belacan means shellfish, santan means coconut and ikan bilis means fish,
+and writing a question a mamak vendor actually understands. ILMU is built for exactly that.
+
+- **Made in Malaysia, for Malaysia.** ILMU is YTL AI Labs' Malaysian model, trained on
+  local language and data to understand Malaysian culture and context.
+- **Speaks like a local.** It's fluent in Bahasa Melayu, Manglish and local dialects, so
+  the vendor question sounds natural, not like a textbook translation.
+- **Sees food.** ILMU is multimodal, so one photo is enough. No menu, no barcode, no label.
+
+## How Noshly uses ILMU
+
+1. **You set your needs once.** Halal, no pork, vegetarian, allergies and spice level are saved on the phone.
+2. **You snap a dish.** The app crops to the green frame and shrinks the photo to 1280 px so it uploads fast.
+   When the camera opens, the backend sends ILMU a tiny warm-up call, so it's awake by the time you shoot.
+3. **ILMU reads the photo** (`ilmu-v3.1` via ILMU's OpenAI-compatible API, JSON mode). In one call it returns:
+   - the dish name, plus up to 2 other guesses
+   - its 4 to 7 main ingredients, each with allergens (peanuts, tree nuts, egg, milk, gluten, soy, fish, shellfish, sesame, coconut)
+   - meat, beef, pork or alcohol flags, halal status and spice level
+   - one short question to ask the vendor in Bahasa Malaysia, with English, about *your* most important need
+4. **The backend double-checks** (`backend/ilmu.py`). It flags pork and alcohol from ingredient names too
+   (lard, char siu, mirin...), and anything with pork or alcohol is never shown as halal-friendly.
+5. **Noshly compares the result with your needs.** Clashing ingredients turn red, and one tap reads
+   the Malay question out loud.
 
 - `frontend/`: React (Vite) app
 - `backend/`: FastAPI server that calls ILMU
