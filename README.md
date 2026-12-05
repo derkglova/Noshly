@@ -12,7 +12,11 @@
 
 </div>
 
-<!-- full video goes here -->
+
+
+https://github.com/user-attachments/assets/8245f853-ea2c-417a-8632-18e0bb9a808b
+
+
 
 - `frontend/`: React (Vite) app
 - `backend/`: FastAPI server that calls ILMU
